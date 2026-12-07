@@ -1,0 +1,27 @@
+# Склеивает части архива из папки parts в один файл и публикует его в Releases.
+name: release
+on:
+  push:
+    branches: [main]
+    paths: ["parts/parts.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Склеить и проверить архив
+        run: |
+          set -e
+          NAME=$(jq -r .name parts/parts.json); VER=$(jq -r .version parts/parts.json); SHA=$(jq -r .sha256 parts/parts.json)
+          cat $(jq -r '.parts[].f' parts/parts.json | sed 's#^#parts/#') > "$NAME"
+          echo "$SHA  $NAME" | sha256sum -c -
+          echo "NAME=$NAME" >> "$GITHUB_ENV"; echo "VER=$VER" >> "$GITHUB_ENV"
+      - name: Опубликовать релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete "v$VER" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "v$VER" "$NAME" --title "Go Голос $VER" --notes "Полный архив программы для Windows. Распакуйте и запустите Go Golos.exe. Дальше программа обновляется сама: Настройки → Обновление." --latest

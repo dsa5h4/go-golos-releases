@@ -1,8 +1,8 @@
 {
  "name": "Go-Golos-win.zip",
- "size": 282560542,
- "sha256": "3879699647b01d35a97ae67f1d6a5489bf1bea3ddc02c07dfb3ad35025c1941b",
- "version": "10.3",
+ "size": 331575433,
+ "sha256": "13d17116b1de42e1789b42f22e3b9f06931cd8c76b121fe9dee4d6036cea7852",
+ "version": "10.8",
  "parts": [
   {
    "f": "Go-Golos-win.zip.001",
@@ -30,7 +30,11 @@
   },
   {
    "f": "Go-Golos-win.zip.007",
-   "s": 30902302
+   "s": 41943040
+  },
+  {
+   "f": "Go-Golos-win.zip.008",
+   "s": 37974153
   }
  ]
 }
